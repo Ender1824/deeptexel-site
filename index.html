@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepTexel: close-up texture super-resolution for Unreal Engine 5</title>
-<meta name="description" content="DeepTexel builds new texture detail on the GPU where the camera gets close, up to 1,024x the texture's real resolution. An Unreal Engine 5 plugin by kPortal.">
-<meta property="og:title" content="DeepTexel for Unreal Engine 5">
+<title>DeepTexel: close-up texture super-resolution for Unreal Engine 5 and Unity</title>
+<meta name="description" content="DeepTexel builds new texture detail on the GPU where the camera gets close, up to 1,024x the texture's real resolution. For Unreal Engine 5 and Unity 6, by kPortal.">
+<meta property="og:title" content="DeepTexel for Unreal Engine 5 and Unity">
 <meta property="og:description" content="Textures that keep their detail up close: up to 1,024x the texture's real resolution, built on the GPU only where you look.">
 <meta property="og:image" content="https://deeptexel.kportal.net/media/og.jpg">
 <meta property="og:url" content="https://deeptexel.kportal.net/">
@@ -25,6 +25,7 @@
     <a href="#compare">Compare</a>
     <a href="#zoom">Zoom</a>
     <a href="#how">How it works</a>
+    <a href="#unity">Unity</a>
     <a href="/docs">Docs</a>
     <a class="btn btn-small" href="#get">Get DeepTexel</a>
   </nav>
@@ -34,7 +35,7 @@
 
 <section class="hero">
   <div class="hero-text">
-    <p class="eyebrow">Unreal Engine 5 plugin</p>
+    <p class="eyebrow">For Unreal Engine 5 and Unity 6</p>
     <h1>Textures that never<br><em>run out of detail.</em></h1>
     <p class="lede">Where the camera magnifies a texture beyond its real resolution, DeepTexel builds
       new detail on the GPU from the texture's own finer regions, up to <strong>1,024&times;</strong>,
@@ -59,17 +60,17 @@
       is the texture with DeepTexel.</p>
   </div>
   <div class="tabs" role="tablist" aria-label="Comparison scenes">
-    <button role="tab" aria-selected="true" data-scene="canterbury" data-mag="14&times;" data-credit="Canterbury Cathedral, tower ceiling. Photo: Michael D. Beckwith, CC0">Cathedral ceiling</button>
-    <button role="tab" aria-selected="false" data-scene="wave" data-mag="19&times;" data-credit="The Wave, Arizona. Photo: Romain Guy, CC0">Sandstone</button>
-    <button role="tab" aria-selected="false" data-scene="mosaic" data-mag="30&times;" data-credit="Neptune and Amphitrite mosaic, Herculaneum. Photo: Jebulon, CC0">Roman mosaic</button>
+    <button role="tab" aria-selected="true" data-scene="canterbury" data-mag="27&times;" data-credit="Canterbury Cathedral, tower ceiling. Photo: Michael D. Beckwith, CC0">Cathedral ceiling</button>
+    <button role="tab" aria-selected="false" data-scene="wave" data-mag="37&times;" data-credit="The Wave, Arizona. Photo: Romain Guy, CC0">Sandstone</button>
+    <button role="tab" aria-selected="false" data-scene="mosaic" data-mag="60&times;" data-credit="Neptune and Amphitrite mosaic, Herculaneum. Photo: Jebulon, CC0">Roman mosaic</button>
     <button role="tab" aria-selected="false" data-scene="vangogh1024" data-mag="1,019&times;" data-credit="Wheat Field with Cypresses, Vincent van Gogh, 1889. Public domain">Van Gogh, 1,019&times;</button>
   </div>
   <div class="compare" id="cmp" style="--pos:50%">
-    <img class="cmp-on" src="/media/canterbury_on.jpg" alt="With DeepTexel" width="1600" height="900">
-    <img class="cmp-off" src="/media/canterbury_off.jpg" alt="Standard texture" width="1600" height="900">
+    <img class="cmp-on" src="/media/canterbury_on.jpg" alt="With DeepTexel" width="3200" height="1800">
+    <img class="cmp-off" src="/media/canterbury_off.jpg" alt="Standard texture" width="3200" height="1800">
     <span class="tag tag-left">Standard texture</span>
     <span class="tag tag-right">With DeepTexel</span>
-    <span class="mag"><b id="cmp-mag">14&times;</b> the texture's real resolution</span>
+    <span class="mag"><b id="cmp-mag">27&times;</b> the texture's real resolution</span>
     <div class="handle" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
   </div>
   <p class="credit" id="cmp-credit">Canterbury Cathedral, tower ceiling. Photo: Michael D. Beckwith, CC0</p>
@@ -84,10 +85,10 @@
       painting.</p>
   </div>
   <ol class="ladder">
-    <li><img src="/media/ladder_4.jpg" alt="4 times: both halves show brush strokes" loading="lazy" width="960" height="540"><span>4&times;</span></li>
-    <li><img src="/media/ladder_32.jpg" alt="32 times: the standard half softens" loading="lazy" width="960" height="540"><span>32&times;</span></li>
-    <li><img src="/media/ladder_256.jpg" alt="256 times: the standard half is a blur, DeepTexel shows strokes" loading="lazy" width="960" height="540"><span>256&times;</span></li>
-    <li><img src="/media/ladder_1024.jpg" alt="1,024 times: the standard half is flat blue, DeepTexel shows paint texture" loading="lazy" width="960" height="540"><span>1,024&times;</span></li>
+    <li><img src="/media/ladder_4.jpg" alt="4 times: both halves show brush strokes" loading="lazy" width="1920" height="1080"><span>4&times;</span></li>
+    <li><img src="/media/ladder_32.jpg" alt="32 times: the standard half softens" loading="lazy" width="1920" height="1080"><span>32&times;</span></li>
+    <li><img src="/media/ladder_256.jpg" alt="256 times: the standard half is a blur, DeepTexel shows strokes" loading="lazy" width="1920" height="1080"><span>256&times;</span></li>
+    <li><img src="/media/ladder_1024.jpg" alt="1,024 times: the standard half is flat blue, DeepTexel shows paint texture" loading="lazy" width="1920" height="1080"><span>1,024&times;</span></li>
   </ol>
 </section>
 
@@ -127,12 +128,29 @@
     <div><h3>Safe on any GPU</h3><p>It measures its own GPU time and switches itself off on GPUs too slow for it, falling back to the plain texture.</p></div>
     <div><h3>Sample included</h3><p>A sample map with a fly-through viewer: glide right up to a mosaic and a stone block, and press F to compare.</p></div>
   </div>
-  <figure class="wide"><img src="/media/showroom.jpg" alt="Framed photos in a dark gallery in Unreal Engine 5" loading="lazy" width="1600" height="775"></figure>
+  <figure class="wide"><img src="/media/showroom.jpg" alt="Framed photos in a dark gallery in Unreal Engine 5" loading="lazy" width="1920" height="930"></figure>
 </section>
 
-<section id="get" class="band get">
+<section id="unity" class="band">
+  <div class="section-head">
+    <p class="eyebrow">Also for Unity</p>
+    <h2>The same detail in Unity 6</h2>
+    <p>DeepTexel for Unity builds the same detail with the same packs: a pack made in Unreal works
+      unchanged in Unity. Add the DeepTexel node to a Shader Graph, or use the included shaders, then add the
+      Fractal Detail component.</p>
+  </div>
+  <div class="features">
+    <div><h3>URP and HDRP</h3><p>A Shader Graph node for both pipelines, ready-made URP Unlit and Simple Lit shaders, and an HLSL include for your own shaders.</p></div>
+    <div><h3>DX12, DX11, Vulkan</h3><p>Runs on Windows with all three graphics APIs, within a measured 2&nbsp;ms per-frame GPU budget.</p></div>
+    <div><h3>Full C# source</h3><p>Compute shaders, editor pack builder, a sample scene with a guided fly-in, a user guide and tests.</p></div>
+  </div>
+  <figure class="wide"><img src="/media/unity_mag256.jpg" alt="Unity, 256 times magnification: the texture alone is a smooth brown blur, with DeepTexel it shows fine painted texture" loading="lazy" width="2400" height="1600">
+    <figcaption class="credit">Unity 6.6, 256&times; magnification. Pieter Bruegel the Elder, <i>The Harvesters</i> (1565), public domain.</figcaption></figure>
+</section>
+
+<section id="get" class="band get get-two">
   <div class="price-card">
-    <p class="eyebrow">DeepTexel 1.0</p>
+    <p class="eyebrow">DeepTexel 1.0 for Unreal Engine</p>
     <p class="price">$49.99</p>
     <p class="soon">Coming soon to Fab</p>
     <ul class="specs">
@@ -144,7 +162,22 @@
     </ul>
     <div class="cta">
       <a class="btn" href="/docs">Read the docs</a>
-      <a class="btn btn-ghost" href="mailto:universe@kportal.net?subject=DeepTexel">Ask a question</a>
+      <a class="btn btn-ghost" href="mailto:universe@kportal.net?subject=DeepTexel%20for%20Unreal">Ask a question</a>
+    </div>
+  </div>
+  <div class="price-card">
+    <p class="eyebrow">DeepTexel 1.0 for Unity</p>
+    <p class="price">$49.99</p>
+    <p class="soon">Coming soon to Fab</p>
+    <ul class="specs">
+      <li>Unity 6.6 or newer, URP 17 or HDRP 17</li>
+      <li>Windows: DirectX 12, DirectX 11 or Vulkan</li>
+      <li>Desktop GPU with compute shaders; tested on an RTX 5080</li>
+      <li>Full C# and compute shader source</li>
+      <li>Sample scene, Shader Graph node, user guide</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost" href="mailto:universe@kportal.net?subject=DeepTexel%20for%20Unity">Ask a question</a>
     </div>
   </div>
 </section>
@@ -154,8 +187,9 @@
 <footer>
   <p><strong>DeepTexel</strong> by kPortal &middot; <a href="mailto:universe@kportal.net">universe@kportal.net</a> &middot; <a href="/docs">Documentation</a></p>
   <p class="fine">Images: photos CC0 via Wikimedia Commons (Michael D. Beckwith, Romain Guy, Jebulon); Vincent van Gogh, <i>Wheat Field with Cypresses</i> (1889), public domain.
-    All comparison images are frames recorded live in Unreal Engine 5.8 on an RTX 5080.
-    Unreal and Unreal Engine are trademarks of Epic Games, Inc. &copy; 2026 kPortal.</p>
+    Pieter Bruegel the Elder, <i>The Harvesters</i> (1565), public domain.
+    Comparison images are frames recorded live in Unreal Engine 5.8 and Unity 6.6 on an RTX 5080.
+    Unreal and Unreal Engine are trademarks of Epic Games, Inc. Unity is a trademark of Unity Technologies. &copy; 2026 kPortal.</p>
 </footer>
 
 <script src="/app.js" defer></script>

@@ -102,6 +102,8 @@ figcaption, .credit { color: var(--muted); font-size: 0.82rem; margin-top: 10px;
 
 /* Get */
 .get { display: flex; justify-content: center; }
+.get-two { gap: 24px; flex-wrap: wrap; align-items: stretch; }
+.get-two .price-card { width: min(520px, 100%); }
 .price-card { width: min(560px, 100%); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(28px, 5vw, 48px); }
 .price { font-family: var(--serif); font-size: 4rem; line-height: 1; margin: 0; }
 .soon { color: var(--accent); margin: 10px 0 22px; font-weight: 500; }
