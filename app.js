@@ -48,7 +48,7 @@
   if (!yt) return;
   yt.querySelector(".yt-play").addEventListener("click", () => {
     const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/CqrjdGFEYAg?autoplay=1&rel=0";
+    f.src = "https://www.youtube-nocookie.com/embed/6qq63eanZSA?autoplay=1&rel=0";
     f.title = "DeepTexel trailer";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
